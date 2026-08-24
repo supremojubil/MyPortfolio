@@ -1,0 +1,185 @@
+$(function () {
+  "use strict";
+
+  /* ========================================================
+     FOOTER YEAR
+     ======================================================== */
+
+  $("#year").text(new Date().getFullYear());
+
+
+  /* ========================================================
+     MOBILE NAVIGATION
+     ======================================================== */
+
+  const $navToggle = $("#nav-toggle");
+  const $mainNav = $("#main-nav");
+
+  function closeMobileNav() {
+    $mainNav.removeClass("is-open");
+    $navToggle.removeClass("is-active");
+    $navToggle.attr("aria-expanded", "false");
+  }
+
+  $navToggle.on("click", function () {
+    const isOpen = !$mainNav.hasClass("is-open");
+
+    $mainNav.toggleClass("is-open", isOpen);
+    $navToggle.toggleClass("is-active", isOpen);
+
+    $navToggle.attr("aria-expanded", isOpen);
+  });
+
+
+  // Close mobile navigation after clicking a link
+  $mainNav.on("click", "a", function () {
+    closeMobileNav();
+  });
+
+
+  // Close mobile navigation when pressing Escape
+  $(document).on("keydown", function (event) {
+    if (event.key === "Escape") {
+      closeMobileNav();
+    }
+  });
+
+
+  // Close mobile navigation when resizing to desktop
+  $(window).on("resize", function () {
+    if ($(window).width() > 760) {
+      closeMobileNav();
+    }
+  });
+
+
+  /* ========================================================
+     ACTIVE NAVIGATION ON SCROLL
+     ======================================================== */
+
+  const $sections = $("main section[id]");
+  const $navLinks = $("[data-nav]");
+
+  function setActiveNav() {
+
+    const scrollPos = $(window).scrollTop() + 180;
+
+    let currentId = null;
+
+    $sections.each(function () {
+
+      const $section = $(this);
+      const sectionTop = $section.offset().top;
+
+      if (scrollPos >= sectionTop) {
+        currentId = $section.attr("id");
+      }
+
+    });
+
+    $navLinks.removeClass("active");
+
+    if (currentId) {
+
+      $navLinks
+        .filter(`[href="#${currentId}"]`)
+        .addClass("active");
+
+    }
+  }
+
+  $(window).on("scroll", setActiveNav);
+
+  setActiveNav();
+
+
+  /* ========================================================
+     SCROLL REVEAL
+     ======================================================== */
+
+  function revealOnScroll() {
+
+    const viewportBottom =
+      $(window).scrollTop() +
+      $(window).height() -
+      70;
+
+    $(".reveal:not(.is-visible)").each(function () {
+
+      const $element = $(this);
+
+      if ($element.offset().top < viewportBottom) {
+        $element.addClass("is-visible");
+      }
+
+    });
+  }
+
+  $(window).on("scroll resize", revealOnScroll);
+
+  revealOnScroll();
+
+
+  /* ========================================================
+     HEADER SCROLL STATE
+     ======================================================== */
+
+  const $header = $(".site-header");
+
+  function updateHeader() {
+
+    const scrollTop = $(window).scrollTop();
+
+    $header.toggleClass(
+      "scrolled",
+      scrollTop > 12
+    );
+  }
+
+  $(window).on("scroll", updateHeader);
+
+  updateHeader();
+
+
+  /* ========================================================
+     SMOOTH SCROLL
+     ======================================================== */
+
+  $("a[href^='#']").on("click", function (event) {
+
+    const targetId = $(this).attr("href");
+
+    if (
+      !targetId ||
+      targetId === "#" ||
+      !$(targetId).length
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const headerHeight = $(".site-header").outerHeight() || 0;
+
+    const targetTop =
+      $(targetId).offset().top -
+      headerHeight +
+      1;
+
+    $("html, body").animate(
+      {
+        scrollTop: targetTop
+      },
+      550
+    );
+
+  });
+
+
+  /* ========================================================
+     INITIALIZE
+     ======================================================== */
+
+  $(window).trigger("scroll");
+
+});
