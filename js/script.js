@@ -177,6 +177,102 @@ $(function () {
 
 
   /* ========================================================
+     PROJECT IMAGE SLIDER
+     ======================================================== */
+
+  $(".project-slider").each(function () {
+
+    const $slider = $(this);
+    const $slides = $slider.find(".project-slide");
+    const $dots = $slider.find(".slider-dot");
+
+    let currentIndex = 0;
+    let slideInterval;
+
+
+    function showSlide(index) {
+
+      // Loop to first image
+      if (index >= $slides.length) {
+        index = 0;
+      }
+
+      // Loop to last image
+      if (index < 0) {
+        index = $slides.length - 1;
+      }
+
+      $slides.removeClass("active");
+      $dots.removeClass("active");
+
+      $slides.eq(index).addClass("active");
+      $dots.eq(index).addClass("active");
+
+      currentIndex = index;
+    }
+
+
+    // Next button
+    $slider.find(".slider-next").on("click", function () {
+
+      showSlide(currentIndex + 1);
+
+      restartSlider();
+
+    });
+
+
+    // Previous button
+    $slider.find(".slider-prev").on("click", function () {
+
+      showSlide(currentIndex - 1);
+
+      restartSlider();
+
+    });
+
+
+    // Dots
+    $dots.on("click", function () {
+
+      showSlide($(this).index());
+
+      restartSlider();
+
+    });
+
+
+    // Automatic slideshow
+    function startSlider() {
+
+      slideInterval = setInterval(function () {
+
+        showSlide(currentIndex + 1);
+
+      }, 5000);
+
+    }
+
+
+    // Restart timer after manual navigation
+    function restartSlider() {
+
+      clearInterval(slideInterval);
+
+      startSlider();
+
+    }
+
+
+    // Initialize first image
+    showSlide(0);
+
+    // Start automatic slideshow
+    startSlider();
+
+  });
+
+  /* ========================================================
      INITIALIZE
      ======================================================== */
 
