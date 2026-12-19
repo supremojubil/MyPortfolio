@@ -278,4 +278,66 @@ $(function () {
 
   $(window).trigger("scroll");
 
+  /* =====================================
+   BASICPOS MOBILE IMAGE SLIDER
+   ===================================== */
+
+document.querySelectorAll(".basicpos-slider").forEach(slider => {
+
+  const slides = slider.querySelectorAll(".basicpos-slide");
+  const dots = slider.querySelectorAll(".basicpos-dot");
+
+  const prev = slider.querySelector(".basicpos-prev");
+  const next = slider.querySelector(".basicpos-next");
+
+  // Stop if there are no slides
+  if (slides.length === 0) {
+    return;
+  }
+
+  let currentIndex = 0;
+
+  function showSlide(index) {
+
+    // Loop navigation
+    currentIndex = (index + slides.length) % slides.length;
+
+    // Update slides
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === currentIndex);
+    });
+
+    // Update navigation dots
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === currentIndex);
+    });
+
+  }
+
+  // Next button
+  if (next) {
+    next.addEventListener("click", () => {
+      showSlide(currentIndex + 1);
+    });
+  }
+
+  // Previous button
+  if (prev) {
+    prev.addEventListener("click", () => {
+      showSlide(currentIndex - 1);
+    });
+  }
+
+  // Dot navigation
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showSlide(index);
+    });
+  });
+
+  // Initialize slider
+  showSlide(0);
+
+});
+
 });
